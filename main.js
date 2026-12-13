@@ -36,7 +36,9 @@ addEventListener('load', onScroll);
 onScroll();
 
 const viewer = $('#viewer'), cover = $('.hero'), sharing = $('#sharing');
-const images = all('.photos img');
+const images = all('.photos img').sort((a, b) =>
+  a.src.localeCompare(b.src, undefined, { numeric: true })
+);
 let current = 0;
 function show(index) {
   current = (index + images.length) % images.length;
@@ -57,7 +59,7 @@ all('.next').forEach(button => button.onclick = () => show(current + 1));
 all('.photos a').forEach((a,i) => a.onclick = event => {
   if(event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
-  enlarge(i);
+  enlarge(images.indexOf(a.querySelector('img')));
 });
 $('#expand').onclick = () => enlarge(current);
 all('.close').forEach(button => button.onclick = () => button.closest('dialog').close());
